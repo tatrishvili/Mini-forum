@@ -1,0 +1,33 @@
+<h1>Messages</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Tags</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for message in messages %}
+        <tr>
+            <td>{{ message.titre }}</td> {# Message entity uses 'titre', not 'title' #}
+            <td>{{ message.user.nom }}</td> {# User entity uses 'nom', not 'username' #}
+            <td>{{ message.categorie.titre }}</td> {# Categorie entity uses 'titre', not 'name' #}
+            <td>
+                {% for tag in message.tags %}
+                    {{ tag.titre }}{% if not loop.last %}, {% endif %} {# Tags entity probably has 'titre' #}
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{{ path('app_message_show', {'id': message.id}) }}">View</a>
+                <a href="{{ path('app_message_edit', {'id': message.id}) }}">Edit</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_message_new') }}">Add new message</a>

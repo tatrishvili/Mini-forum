@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <h1>Welcome to Mini-Forum!</h1>
+
+    <p>
+        <a href="{{ path('app_message_index') }}">Messages</a> |
+        <a href="{{ path('app_user_index') }}">Users</a> |
+        <a href="{{ path('app_categorie_index') }}">Categories</a> |
+        <a href="{{ path('app_tags_index') }}">Tags</a>
+    </p>
+{% endblock %}
